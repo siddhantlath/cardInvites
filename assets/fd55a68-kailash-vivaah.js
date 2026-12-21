@@ -132,7 +132,7 @@
     if (!c || !c.dateISO) return null;
     const wall = 'Asia/Kolkata' === c.timezone && wallStamp(c.dateISO) ? { s: wallStamp(c.dateISO), e: wallStamp(c.dateEndISO || c.dateISO) } : null;
     return {
-      uid: `${key}-${Date.now()}@inviteutsav.com`,
+      uid: `${key}-${Date.now()}@siddhant-suhashini.local`,
       title: `${data.bride.shortName} & ${data.groom.shortName} — ${c.name}`,
       start: wall ? wall.s : icsDate(c.dateISO),
       end: wall ? wall.e : icsDate(c.dateEndISO || c.dateISO),
@@ -166,13 +166,8 @@
     const pop = $('#calendarPopover');
     let activeEvent = null;
 
-    // Same "find by name containing 'wedding', else the last entered
-    // event" resolution inc/template-kailash-vivaah.php's build_data() uses
-    // for the hero/countdown date — kept in sync so the Save the Date
-    // section's own "Add to Calendar" button (data-calendar="main") always
-    // matches whatever date is actually shown there.
     function findMainEvent() {
-      const byName = (data.events || []).find((e) => /wedding/i.test(e.name || ''));
+      const byName = (data.events || []).find((e) => /mandap|wedding/i.test(e.name || ''));
       if (byName) return byName;
       const list = data.events || [];
       return list.length ? list[list.length - 1] : null;
@@ -214,7 +209,7 @@
           window.open(`https://outlook.live.com/calendar/0/deeplink/compose?${p}`, '_blank');
         } else if ('ical' === type) {
           downloadIcs(
-            `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//InviteUtsav//KailashVivaah//EN\r\n${tzBlock(!!ev.tz)}${icsBlock(ev)}\r\nEND:VCALENDAR`,
+            `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Siddhant and Suhashini//Wedding//EN\r\n${tzBlock(!!ev.tz)}${icsBlock(ev)}\r\nEND:VCALENDAR`,
             `${(activeEvent.name || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`
           );
         }
@@ -232,7 +227,7 @@
           .join('\r\n');
         if (!blocks) return;
         downloadIcs(
-          `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//InviteUtsav//KailashVivaah//EN\r\n${tzBlock((data.events || []).some((c) => 'Asia/Kolkata' === c.timezone))}${blocks}\r\nEND:VCALENDAR`,
+          `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Siddhant and Suhashini//Wedding//EN\r\n${tzBlock((data.events || []).some((c) => 'Asia/Kolkata' === c.timezone))}${blocks}\r\nEND:VCALENDAR`,
           `${data.bride.shortName}-${data.groom.shortName}-Wedding-Events.ics`
         );
       });
